@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundation preview</title>
+<link rel="stylesheet" href="foundation.css">
+<style>
+  body{margin:0;padding:var(--space-6);background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:var(--text-body-size);line-height:var(--text-body-line);}
+  .row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;}
+  .demo-stack{display:flex;flex-direction:column;gap:var(--space-6);}
+</style>
+</head>
+<body>
+<script>document.body.dataset.theme = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';</script>
+<div class="demo-stack">
+  <div>
+    <div class="heading-md">Account settings</div>
+    <div class="body-sm" style="color:var(--ink-muted)">Every value below is a design token.</div>
+  </div>
+
+  <div class="row">
+    <button class="btn btn-primary">Save</button>
+    <button class="btn btn-secondary">Cancel</button>
+    <button class="btn btn-ghost">Learn more</button>
+    <button class="btn btn-destructive">Delete</button>
+  </div>
+
+  <div class="row">
+    <span class="badge">Draft</span>
+    <span class="badge badge-accent">New</span>
+    <span class="badge badge-danger">Past due</span>
+  </div>
+
+  <div class="card card-elevated">
+    <div class="card-header heading-sm">Profile</div>
+    <div class="field">
+      <label class="field-label" for="e">Email</label>
+      <input class="field-input" id="e" placeholder="you@example.com">
+      <span class="field-help">We'll never share your email.</span>
+    </div>
+    <div class="field" style="margin-top:var(--space-4)">
+      <label class="field-label" for="e2">Email</label>
+      <input class="field-input" id="e2" value="not-an-email" aria-invalid="true">
+      <span class="field-help">Enter a valid email address.</span>
+    </div>
+    <div style="margin-top:var(--space-4)"><label class="switch"><input type="checkbox" checked> Weekly email digest</label></div>
+  </div>
+
+  <div>
+    <div class="tabs">
+      <button class="tab is-active" type="button">Overview</button>
+      <button class="tab" type="button">Activity</button>
+      <button class="tab" type="button">Settings</button>
+    </div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Dana Lee</td><td>Admin</td><td><span class="badge badge-accent">Active</span></td></tr>
+      <tr><td>Sam Osei</td><td>Editor</td><td><span class="badge">Invited</span></td></tr>
+      <tr><td>Priya Nair</td><td>Viewer</td><td><span class="badge badge-danger">Suspended</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="banner banner-danger" role="alert"><span class="banner-message">Your trial expires in 3 days.</span></div>
+  <div class="toast" role="status"><span class="toast-message">Changes saved.</span></div>
+</div>
+</body>
+</html>

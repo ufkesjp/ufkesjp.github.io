@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundation Design System | Jacob Ufkes</title>
+    <meta name="description" content="Foundation is a token-driven CSS design system with 24 documented components and 2 page templates, light and dark themes, and a Claude Code plugin that makes AI-built UI stay on-system. Built by Jacob Ufkes.">
+    <link rel="canonical" href="https://ufkesjp.github.io/foundation_design_system/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Foundation Design System | Jacob Ufkes">
+    <meta property="og:description" content="A token-driven CSS design system with documented components and a Claude Code plugin that keeps AI-built UI on-system.">
+    <meta property="og:url" content="https://ufkesjp.github.io/foundation_design_system/">
+    <meta property="og:image" content="https://ufkesjp.github.io/images/projects_thumbnail.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Foundation Design System | Jacob Ufkes">
+    <meta name="twitter:description" content="A token-driven CSS design system with documented components and a Claude Code plugin that keeps AI-built UI on-system.">
+    <meta name="twitter:image" content="https://ufkesjp.github.io/images/projects_thumbnail.jpg">
+    <link rel="stylesheet" href="https://ufkesjp.github.io/css/style.css">
+    <style>
+        .preview-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 20px; }
+        .preview-frame { background: var(--paper); border: var(--bord); box-shadow: var(--shadow-sm); }
+        .preview-frame figcaption { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); border-bottom: var(--bord); padding: 8px 14px; }
+        .preview-frame iframe { display: block; width: 100%; height: 760px; border: 0; }
+        .principle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .principle { background: var(--paper); border: var(--bord); box-shadow: var(--shadow-sm); padding: 16px; }
+        .principle h3 { margin-top: 0; }
+        .principle p { margin-bottom: 0; font-size: 0.95em; }
+        .case-study pre { white-space: pre-wrap; word-break: break-word; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Foundation Design System</h1>
+        <p>A token-driven CSS design system, packaged as a Claude Code plugin so AI-built UI stays on-system.</p>
+        <a href="../projects/" class="home-button">&larr; Projects</a>
+        <a href="../" class="home-button">Home</a>
+    </header>
+
+    <main class="case-study">
+
+        <section id="overview">
+            <p><strong>Foundation is a small design system where every color, space, and type size is a named token, and every component documents when to use it and when not to.</strong> I also packaged it as a Claude Code plugin, so an AI assistant reads those rules before it writes any interface instead of inventing one-off styles.</p>
+            <div class="stat-grid">
+                <div class="stat-tile"><span class="stat-value">24</span><span class="stat-label">Documented components</span></div>
+                <div class="stat-tile"><span class="stat-value">2</span><span class="stat-label">Themes, one attribute</span></div>
+                <div class="stat-tile"><span class="stat-value">1</span><span class="stat-label">CSS file to import</span></div>
+                <div class="stat-tile"><span class="stat-value">0</span><span class="stat-label">Build steps to consume</span></div>
+            </div>
+            <p>
+                <a class="home-button" href="https://github.com/ufkesjp/foundations-design-system" target="_blank" rel="noopener">View on GitHub</a>
+            </p>
+        </section>
+
+        <section id="look">
+            <h2>What it looks like</h2>
+            <p>The same markup rendered twice. The only difference is <code>data-theme="light"</code> versus <code>data-theme="dark"</code> on the page. These are live pages loaded from the real compiled stylesheet, not screenshots.</p>
+            <div class="preview-pair">
+                <figure class="preview-frame">
+                    <figcaption>Light theme</figcaption>
+                    <iframe src="demo.html" title="Foundation components, light theme" loading="lazy"></iframe>
+                </figure>
+                <figure class="preview-frame">
+                    <figcaption>Dark theme</figcaption>
+                    <iframe src="demo.html?theme=dark" title="Foundation components, dark theme" loading="lazy"></iframe>
+                </figure>
+            </div>
+            <p>Components shown: Button (four variants), Badge, Card, Input with helper and error states, Switch, Tabs, Table, Banner, and Toast. The full set also includes Accordion, Avatar, Breadcrumbs, Checkbox, EmptyState, Modal, Pagination, RadioGroup, Select, Sidebar, Skeleton, Stack, Textarea, and Tooltip, plus SettingsPage and DashboardPage templates.</p>
+        </section>
+
+        <section id="principles">
+            <h2>UI/UX principles it enforces</h2>
+            <div class="principle-grid">
+                <div class="principle">
+                    <h3>Consistency</h3>
+                    <p>Surfaces, spacing, radius, and type come from a fixed token scale. Spacing is limited to 4, 8, 12, 16, 24, and 32px, so two screens built months apart still line up.</p>
+                </div>
+                <div class="principle">
+                    <h3>Clear visual hierarchy</h3>
+                    <p>One color means "click me." <code>action-primary</code> is the single primary action in any context, <code>accent</code> only highlights, and <code>danger</code> is reserved for destructive actions and errors.</p>
+                </div>
+                <div class="principle">
+                    <h3>Accessibility by default</h3>
+                    <p>Every focusable control gets a 2px focus ring with an offset, and the rules forbid removing it. Text colors are paired for contrast on both surface tokens in light and dark.</p>
+                </div>
+                <div class="principle">
+                    <h3>Right component, right moment</h3>
+                    <p>Each component README has "Use when" and "Do not use when" sections. Switch is for immediate effects, Checkbox for form selections, Modal only for irreversible decisions, Toast for routine confirmation.</p>
+                </div>
+                <div class="principle">
+                    <h3>Plain, scannable copy</h3>
+                    <p>Button and label text is one to four words in sentence case. Headings are short caps phrases, which keeps interfaces quick to read.</p>
+                </div>
+                <div class="principle">
+                    <h3>Theming without rework</h3>
+                    <p>Swap token values for your own brand and every component updates. Dark mode is an attribute, not a second stylesheet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="why">
+            <h2>Why use it</h2>
+            <ul>
+                <li><strong>Faster builds.</strong> Settings and dashboard page templates are composed entirely from existing components, so common screens start from a working layout.</li>
+                <li><strong>No drift.</strong> Tokens compile from a single <code>tokens.json</code> source of truth. Change a value once and rebuild.</li>
+                <li><strong>Zero consumption overhead.</strong> Link one stylesheet. No framework, bundler, or runtime JavaScript is required.</li>
+                <li><strong>Documented contracts.</strong> Each component lists its exact class and markup contract, so you can use it without reading the CSS.</li>
+                <li><strong>Safer AI-assisted UI.</strong> The plugin's skill tells Claude to read the tokens and components first, never invent a color, spacing, or font size, and flag anything the system does not cover instead of quietly adding a one-off.</li>
+                <li><strong>Versioned.</strong> Semantic versioning and a changelog mark any change to a token or component contract as breaking.</li>
+            </ul>
+        </section>
+
+        <section id="install">
+            <h2>Install with the Claude plugin marketplace</h2>
+            <p>Run these two commands inside Claude Code. The first registers the repository as a marketplace, and the second installs the plugin from it.</p>
+            <pre>/plugin marketplace add ufkesjp/foundations-design-system
+/plugin install foundation-design-system@foundation</pre>
+            <p>Then run <code>/reload-plugins</code> to load it in a running session. From then on, Claude loads the skill automatically whenever you build or review UI.</p>
+
+            <h3>Use the CSS in a project</h3>
+            <p>Ask Claude to build UI and it will copy <code>dist/foundation.css</code> into your project. To do it by hand, link it and set a theme:</p>
+            <pre>&lt;link rel="stylesheet" href="foundation.css"&gt;
+&lt;body data-theme="light"&gt; &lt;!-- or "dark" --&gt;</pre>
+
+            <h3>Get updates</h3>
+            <p>Third-party marketplaces do not auto-update by default. Turn updates on under <code>/plugin</code> &rarr; Marketplaces, or refresh manually:</p>
+            <pre>/plugin marketplace update foundation</pre>
+            <p>Then update the plugin from the Installed tab, or run <code>claude plugin update foundation-design-system@foundation</code> in a terminal.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Jacob Ufkes</p>
+        <p>Connect with me on <a href="https://www.linkedin.com/in/jacob-ufkes-75592bba/" target="_blank">LinkedIn</a> | <a href="https://github.com/ufkesjp" target="_blank">GitHub</a></p>
+    </footer>
+
+</body>
+</html>
