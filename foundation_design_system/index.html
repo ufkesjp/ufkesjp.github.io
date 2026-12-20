@@ -40,9 +40,23 @@
 
         <section id="overview">
             <p><strong>Foundation is a small design system where every color, space, and type size is a named token, and every component documents when to use it and when not to.</strong> I also packaged it as a Claude Code plugin, so an AI assistant reads those rules before it writes any interface instead of inventing one-off styles.</p>
-            <p>
-                <a class="home-button" href="https://github.com/ufkesjp/foundations-design-system" target="_blank" rel="noopener">View on GitHub</a>
-            </p>
+        </section>
+
+        <section id="install">
+            <h2>Install with the Claude plugin marketplace</h2>
+            <p>Run these two commands inside Claude Code. The first registers the repository as a marketplace, and the second installs the plugin from it.</p>
+            <pre>/plugin marketplace add ufkesjp/foundations-design-system
+/plugin install foundation-design-system@foundation</pre>
+            <p>Then run <code>/reload-plugins</code> to load it in a running session.</p>
+
+            <h3>Try it</h3>
+            <p>Open a project in Claude Code and give it this prompt:</p>
+            <pre>Revamp my UI using /foundation-design-system</pre>
+
+            <h3>Get updates</h3>
+            <p>Third-party marketplaces do not auto-update by default. Turn updates on under <code>/plugin</code> &rarr; Marketplaces, or refresh manually:</p>
+            <pre>/plugin marketplace update foundation</pre>
+            <p>Then update the plugin from the Installed tab, or run <code>claude plugin update foundation-design-system@foundation</code> in a terminal.</p>
         </section>
 
         <section id="look">
@@ -103,23 +117,6 @@
             </ul>
         </section>
 
-        <section id="install">
-            <h2>Install with the Claude plugin marketplace</h2>
-            <p>Run these two commands inside Claude Code. The first registers the repository as a marketplace, and the second installs the plugin from it.</p>
-            <pre>/plugin marketplace add ufkesjp/foundations-design-system
-/plugin install foundation-design-system@foundation</pre>
-            <p>Then run <code>/reload-plugins</code> to load it in a running session. From then on, Claude loads the skill automatically whenever you build or review UI.</p>
-
-            <h3>Use the CSS in a project</h3>
-            <p>Ask Claude to build UI and it will copy <code>dist/foundation.css</code> into your project. To do it by hand, link it and set a theme:</p>
-            <pre>&lt;link rel="stylesheet" href="foundation.css"&gt;
-&lt;body data-theme="light"&gt; &lt;!-- or "dark" --&gt;</pre>
-
-            <h3>Get updates</h3>
-            <p>Third-party marketplaces do not auto-update by default. Turn updates on under <code>/plugin</code> &rarr; Marketplaces, or refresh manually:</p>
-            <pre>/plugin marketplace update foundation</pre>
-            <p>Then update the plugin from the Installed tab, or run <code>claude plugin update foundation-design-system@foundation</code> in a terminal.</p>
-        </section>
 
     </main>
 
