@@ -3,69 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Foundation preview</title>
+<title>Foundation dashboard preview</title>
 <link rel="stylesheet" href="foundation.css">
 <style>
-  body{margin:0;padding:var(--space-6);background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:var(--text-body-size);line-height:var(--text-body-line);}
-  .row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;}
-  .demo-stack{display:flex;flex-direction:column;gap:var(--space-6);}
+  html,body{height:100%;margin:0;}
+  body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:var(--text-body-size);line-height:var(--text-body-line);}
+  .dashboard-layout{display:flex;height:100%;}
+  .dashboard-main{flex:1;min-width:0;overflow-y:auto;padding:var(--space-6);}
+  .muted{color:var(--ink-muted);}
+  .page{width:100%;max-width:720px;margin:0 auto;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);}
+  .sidebar-link{cursor:pointer;}
+  .stack-horizontal{flex-wrap:wrap;}
+  .sidebar.is-collapsed .sidebar-footer .switch{justify-content:center;padding:var(--space-2) !important;}
+  [hidden]{display:none !important;}
+  @media (max-width:600px){
+    .dashboard-layout{flex-direction:column;}
+    .sidebar{width:auto;border-right:0;border-bottom:1px solid var(--border);padding:var(--space-2) 0;flex-direction:row;flex-wrap:wrap;align-items:center;}
+    .sidebar-group{margin:0;display:flex;flex-wrap:wrap}
+    .sidebar-group-label{display:none;}
+    .sidebar-collapse-toggle{display:none;}
+    .sidebar-footer{margin:0 0 0 auto;border-top:0;padding:0 var(--space-3);}
+    .dashboard-main{padding:var(--space-4);}
+  }
 </style>
 </head>
-<body>
-<script>document.body.dataset.theme = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';</script>
-<div class="demo-stack">
-  <div>
-    <div class="heading-md">Account settings</div>
-    <div class="body-sm" style="color:var(--ink-muted)">Every value below is a design token.</div>
-  </div>
+<body data-theme="light">
+<div class="dashboard-layout">
 
-  <div class="row">
-    <button class="btn btn-primary">Save</button>
-    <button class="btn btn-secondary">Cancel</button>
-    <button class="btn btn-ghost">Learn more</button>
-    <button class="btn btn-destructive">Delete</button>
-  </div>
-
-  <div class="row">
-    <span class="badge">Draft</span>
-    <span class="badge badge-accent">New</span>
-    <span class="badge badge-danger">Past due</span>
-  </div>
-
-  <div class="card card-elevated">
-    <div class="card-header heading-sm">Profile</div>
-    <div class="field">
-      <label class="field-label" for="e">Email</label>
-      <input class="field-input" id="e" placeholder="you@example.com">
-      <span class="field-help">We'll never share your email.</span>
+  <nav class="sidebar" id="sidebar" aria-label="Demo navigation">
+    <button class="sidebar-collapse-toggle" id="collapse-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">&lsaquo;</button>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Workspace</div>
+      <a class="sidebar-link is-active" href="#overview" data-page="overview"><span class="sidebar-link-badge" aria-hidden="true">O</span><span class="sidebar-link-text">Overview</span></a>
+      <a class="sidebar-link" href="#components" data-page="components"><span class="sidebar-link-badge" aria-hidden="true">C</span><span class="sidebar-link-text">Components</span></a>
+      <a class="sidebar-link" href="#settings" data-page="settings"><span class="sidebar-link-badge" aria-hidden="true">S</span><span class="sidebar-link-text">Settings</span></a>
     </div>
-    <div class="field" style="margin-top:var(--space-4)">
-      <label class="field-label" for="e2">Email</label>
-      <input class="field-input" id="e2" value="not-an-email" aria-invalid="true">
-      <span class="field-help">Enter a valid email address.</span>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Admin</div>
+      <a class="sidebar-link" href="#users" data-page="users"><span class="sidebar-link-badge" aria-hidden="true">U</span><span class="sidebar-link-text">Users</span></a>
     </div>
-    <div style="margin-top:var(--space-4)"><label class="switch"><input type="checkbox" checked> Weekly email digest</label></div>
-  </div>
-
-  <div>
-    <div class="tabs">
-      <button class="tab is-active" type="button">Overview</button>
-      <button class="tab" type="button">Activity</button>
-      <button class="tab" type="button">Settings</button>
+    <div class="sidebar-footer">
+      <label class="switch" style="padding:var(--space-2) var(--space-4);">
+        <input type="checkbox" id="theme-toggle" aria-label="Dark mode"> <span class="sidebar-link-text">Dark mode</span>
+      </label>
     </div>
-  </div>
+  </nav>
 
-  <table class="table">
-    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td>Dana Lee</td><td>Admin</td><td><span class="badge badge-accent">Active</span></td></tr>
-      <tr><td>Sam Osei</td><td>Editor</td><td><span class="badge">Invited</span></td></tr>
-      <tr><td>Priya Nair</td><td>Viewer</td><td><span class="badge badge-danger">Suspended</span></td></tr>
-    </tbody>
-  </table>
+  <main class="dashboard-main">
 
-  <div class="banner banner-danger" role="alert"><span class="banner-message">Your trial expires in 3 days.</span></div>
-  <div class="toast" role="status"><span class="toast-message">Changes saved.</span></div>
+    <!-- Overview -->
+    <section data-view="overview" class="page stack stack-vertical" style="gap:var(--space-4);">
+      <div class="stack stack-vertical" style="gap:var(--space-1);">
+        <div class="heading-md">Overview</div>
+        <div class="body-sm muted">Sidebar for the app, tabs for views of one page.</div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" type="button" role="tab" data-tab="ov-summary">Summary</button>
+        <button class="tab" type="button" role="tab" data-tab="ov-activity">Activity</button>
+        <button class="tab" type="button" role="tab" data-tab="ov-alerts">Alerts</button>
+      </div>
+      <div class="tab-panel" data-panel="ov-summary">
+        <div class="grid">
+          <div class="card card-elevated">
+            <div class="stack stack-vertical" style="gap:var(--space-3);">
+            <div class="heading-sm">Plan</div>
+            <div class="body-sm muted">Team plan, renews on the 4th.</div>
+            <div class="stack stack-horizontal" style="gap:var(--space-2);" ><span class="badge badge-accent">Active</span><button class="btn btn-secondary btn-sm">Manage</button></div></div>
+          </div>
+          <div class="card card-elevated">
+            <div class="stack stack-vertical" style="gap:var(--space-3);">
+            <div class="heading-sm">Seats</div>
+            <div class="body-sm muted">8 of 10 seats in use.</div>
+            <div class="stack stack-horizontal" style="gap:var(--space-2);" ><span class="badge">2 open</span><button class="btn btn-primary btn-sm">Invite</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="ov-activity" hidden>
+        <table class="table">
+          <thead><tr><th>Event</th><th>By</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Report exported</td><td>Dana Lee</td><td><span class="badge badge-accent">Done</span></td></tr>
+            <tr><td>Invite sent</td><td>Sam Osei</td><td><span class="badge">Pending</span></td></tr>
+            <tr><td>Payment failed</td><td>System</td><td><span class="badge badge-danger">Failed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tab-panel" data-panel="ov-alerts" hidden>
+        <div class="stack stack-vertical" style="gap:var(--space-4);">
+          <div class="banner" role="alert"><span class="banner-message">A new version of this page is available.</span></div>
+          <div class="banner banner-danger" role="alert"><span class="banner-message">Your trial expires in 3 days.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section data-view="components" class="page stack stack-vertical" style="gap:var(--space-4);" hidden>
+      <div class="stack stack-vertical" style="gap:var(--space-1);">
+        <div class="heading-md">Components</div>
+        <div class="body-sm muted">A sample of the library, live.</div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" type="button" role="tab" data-tab="co-buttons">Buttons</button>
+        <button class="tab" type="button" role="tab" data-tab="co-forms">Forms</button>
+        <button class="tab" type="button" role="tab" data-tab="co-feedback">Feedback</button>
+      </div>
+      <div class="tab-panel" data-panel="co-buttons">
+        <div class="stack stack-vertical" style="gap:var(--space-4);">
+          <div class="stack stack-horizontal" style="gap:var(--space-3);" data-wrap>
+            <button class="btn btn-primary">Save</button>
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-ghost">Learn more</button>
+            <button class="btn btn-destructive">Delete</button>
+          </div>
+          <div class="stack stack-horizontal" style="gap:var(--space-3);" data-wrap>
+            <button class="btn btn-primary btn-sm">Save</button>
+            <button class="btn btn-secondary btn-sm">Cancel</button>
+            <button class="btn btn-primary" disabled>Disabled</button>
+          </div>
+          <div class="stack stack-horizontal" style="gap:var(--space-3);" data-wrap><span class="badge">Draft</span><span class="badge badge-accent">New</span><span class="badge badge-danger">Past due</span></div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="co-forms" hidden>
+        <div class="grid">
+          <div class="field">
+            <label class="field-label" for="f1">Email</label>
+            <input class="field-input" id="f1" placeholder="you@example.com">
+            <span class="field-help">We'll never share your email.</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f2">Email</label>
+            <input class="field-input" id="f2" value="not-an-email" aria-invalid="true">
+            <span class="field-help">Enter a valid email address.</span>
+          </div>
+        </div>
+        <div class="stack stack-vertical" style="gap:var(--space-4);">
+          <label class="checkbox"><input type="checkbox" checked> Email me about updates</label>
+          <label class="switch"><input type="checkbox" checked> Weekly digest</label>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="co-feedback" hidden>
+        <div class="stack stack-vertical" style="gap:var(--space-4);align-items:flex-start;">
+          <button class="btn btn-secondary" id="show-toast" type="button">Show a toast</button>
+          <div class="toast" id="toast" role="status" hidden><span class="toast-message">Changes saved.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section data-view="settings" class="page stack stack-vertical" style="gap:var(--space-6);" hidden>
+      <div class="stack stack-vertical" style="gap:var(--space-1);">
+        <div class="heading-md">Settings</div>
+        <div class="body-sm muted">Stacked cards, danger zone last.</div>
+      </div>
+      <div class="stack stack-vertical" style="gap:var(--space-4);">
+        <div class="card card-elevated">
+          <div class="stack stack-vertical" style="gap:var(--space-4);">
+            <div class="heading-sm">Profile</div>
+            <div class="field">
+              <label class="field-label" for="s1">Display name</label>
+              <input class="field-input" id="s1" value="Jane Doe">
+              <span class="field-help">Shown to your teammates.</span>
+            </div>
+            <div class="stack stack-horizontal" style="gap:var(--space-2);"><button class="btn btn-primary btn-sm" type="button">Save</button></div>
+          </div>
+        </div>
+        <div class="card card-elevated">
+          <div class="stack stack-vertical" style="gap:var(--space-4);">
+            <div class="stack stack-vertical" style="gap:var(--space-1);">
+              <div class="heading-sm">Danger zone</div>
+              <div class="body-sm muted">Deleting your workspace can't be undone.</div>
+            </div>
+            <div class="stack stack-horizontal" style="gap:var(--space-2);"><button class="btn btn-destructive btn-sm" id="delete-account" type="button">Delete workspace</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Users -->
+    <section data-view="users" class="page stack stack-vertical" style="gap:var(--space-4);" hidden>
+      <div class="stack stack-vertical" style="gap:var(--space-1);">
+        <div class="heading-md">Users</div>
+        <div class="body-sm muted">Table with status badges.</div>
+      </div>
+      <table class="table">
+        <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Dana Lee</td><td>Admin</td><td><span class="badge badge-accent">Active</span></td></tr>
+          <tr><td>Sam Osei</td><td>Editor</td><td><span class="badge">Invited</span></td></tr>
+          <tr><td>Priya Nair</td><td>Viewer</td><td><span class="badge badge-danger">Suspended</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
 </div>
+
+<div class="modal-backdrop" id="delete-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-header heading-sm" id="delete-modal-title">Delete workspace?</div>
+    <div class="modal-body body-sm">This permanently removes the workspace and all its data. This can't be undone.</div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" id="modal-cancel">Cancel</button>
+      <button class="btn btn-destructive" type="button" id="modal-confirm">Yes, delete workspace</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Sidebar: collapse to a narrow rail
+  const sidebar = document.getElementById('sidebar');
+  const collapse = document.getElementById('collapse-toggle');
+  collapse.addEventListener('click', () => {
+    const c = sidebar.classList.toggle('is-collapsed');
+    collapse.innerHTML = c ? '&rsaquo;' : '&lsaquo;';
+    collapse.setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar');
+    collapse.setAttribute('aria-expanded', String(!c));
+  });
+  // Sidebar: switch pages
+  const links = document.querySelectorAll('.sidebar-link[data-page]');
+  const views = document.querySelectorAll('[data-view]');
+  links.forEach(l => l.addEventListener('click', e => {
+    e.preventDefault();
+    links.forEach(x => x.classList.toggle('is-active', x === l));
+    views.forEach(v => v.hidden = v.dataset.view !== l.dataset.page);
+  }));
+  // Tabs: switch panels within a page
+  document.querySelectorAll('[data-view]').forEach(view => {
+    const tabs = view.querySelectorAll('.tab');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => { x.classList.toggle('is-active', x === t); x.setAttribute('aria-selected', x === t); });
+      view.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
+    }));
+  });
+  // Theme toggle
+  document.getElementById('theme-toggle').addEventListener('change', e => {
+    document.body.dataset.theme = e.target.checked ? 'dark' : 'light';
+  });
+  // Modal: delete workspace
+  const modal = document.getElementById('delete-modal');
+  const openBtn = document.getElementById('delete-account');
+  const closeModal = () => { modal.hidden = true; openBtn.focus(); };
+  openBtn.addEventListener('click', () => { modal.hidden = false; document.getElementById('modal-cancel').focus(); });
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-confirm').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  // Toast
+  const toast = document.getElementById('toast');
+  document.getElementById('show-toast').addEventListener('click', () => {
+    toast.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.hidden = true, 2500);
+  });
+</script>
 </body>
 </html>

@@ -17,10 +17,9 @@
     <meta name="twitter:image" content="https://ufkesjp.github.io/images/projects_thumbnail.jpg">
     <link rel="stylesheet" href="https://ufkesjp.github.io/css/style.css">
     <style>
-        .preview-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 20px; }
         .preview-frame { background: var(--paper); border: var(--bord); box-shadow: var(--shadow-sm); }
         .preview-frame figcaption { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); border-bottom: var(--bord); padding: 8px 14px; }
-        .preview-frame iframe { display: block; width: 100%; height: 760px; border: 0; }
+        .preview-frame iframe { display: block; width: 100%; height: 620px; border: 0; }
         .principle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
         .principle { background: var(--paper); border: var(--bord); box-shadow: var(--shadow-sm); padding: 16px; }
         .principle h3 { margin-top: 0; }
@@ -44,18 +43,12 @@
 
         <section id="look">
             <h2>What it looks like</h2>
-            <p>The same markup rendered twice. The only difference is <code>data-theme="light"</code> versus <code>data-theme="dark"</code> on the page. These are live pages loaded from the real compiled stylesheet, not screenshots.</p>
-            <div class="preview-pair">
-                <figure class="preview-frame">
-                    <figcaption>Light theme</figcaption>
-                    <iframe src="demo.html" title="Foundation components, light theme" loading="lazy"></iframe>
-                </figure>
-                <figure class="preview-frame">
-                    <figcaption>Dark theme</figcaption>
-                    <iframe src="demo.html?theme=dark" title="Foundation components, dark theme" loading="lazy"></iframe>
-                </figure>
-            </div>
-            <p>Components shown: Button (four variants), Badge, Card, Input with helper and error states, Switch, Tabs, Table, Banner, and Toast. The full set also includes Accordion, Avatar, Breadcrumbs, Checkbox, EmptyState, Modal, Pagination, RadioGroup, Select, Sidebar, Skeleton, Stack, Textarea, and Tooltip, plus SettingsPage and DashboardPage templates.</p>
+            <p>This is a live dashboard built with Foundation's <code>DashboardPage</code> template: a persistent sidebar for navigation and tabs for views within a page. Click around, then flip the <strong>Dark mode</strong> switch at the bottom of the sidebar to change the whole interface with one attribute (<code>data-theme</code>). It's the real compiled stylesheet, not a screenshot.</p>
+            <figure class="preview-frame">
+                <figcaption>Interactive demo</figcaption>
+                <iframe src="demo.html" title="Interactive Foundation dashboard with sidebar navigation, tabs, and a dark mode toggle" loading="lazy"></iframe>
+            </figure>
+            <p>Components shown: Sidebar, Tabs, Button (four variants), Badge, Card, Input with helper and error states, Checkbox, Switch, Table, Banner, and Toast. The full set also includes Accordion, Avatar, Breadcrumbs, EmptyState, Modal, Pagination, RadioGroup, Select, Skeleton, Stack, Textarea, and Tooltip, plus the SettingsPage template.</p>
         </section>
 
         <section id="principles">
